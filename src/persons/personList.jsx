@@ -22,15 +22,19 @@ const PersonList = () => {
   };
 
   const handleDelete = async (personId) => {
-    const confirmed = window.confirm("¿Seguro que quieres eliminar esta persona?");
-    if (!confirmed) return;
     try {
       await deletePerson(personId);
-      toast.success("Persona eliminada", { position: "top-right", autoClose: 3000 });
+      toast.success("Persona eliminada", {
+        position: "top-right",
+        autoClose: 3000,
+      });
       await loadPersons();
     } catch (err) {
       console.error("Error eliminando persona:", err);
-      toast.error("No se pudo eliminar la persona", { position: "top-right", autoClose: 3000 });
+      toast.error("No se pudo eliminar la persona", {
+        position: "top-right",
+        autoClose: 3000,
+      });
     }
   };
 
@@ -41,16 +45,21 @@ const PersonList = () => {
   return (
     <>
       <Card>
-        <Card.Header>
-          <h5>Listado de personas</h5>
-          <button onClick={() => setShowModalCreate(true)}>
-            Crear nueva persona
-          </button>
+        <Card.Header className="table-primary">
+          <div className="d-flex justify-content-between align-items-center">
+            <h5 className="mb-0">Listado de personas activas</h5>
+            <button
+              className="btn btn-dark btn-sm"
+              onClick={() => setShowModalCreate(true)}
+            >
+              Crear nueva persona
+            </button>
+          </div>
         </Card.Header>
 
         <Card.Body>
           <table className="table table-striped">
-            <thead>
+            <thead className="table-primary">
               <tr>
                 <th>No.</th>
                 <th>Nombre</th>
@@ -65,7 +74,7 @@ const PersonList = () => {
                   <tr key={person.id_person}>
                     <td>{index + 1}</td>
                     <td>{person.name}</td>
-                    <td>{person.email }</td>
+                    <td>{person.email}</td>
                     <td>{person.age}</td>
                     <td className="text-center">
                       <button
