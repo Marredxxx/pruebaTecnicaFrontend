@@ -1,6 +1,17 @@
 # React + Vite
 
-Implementación de gestios de personas
+Implementación de gestios de personas con react vite.
+# Autor
+María del Rosario Rojas Reyes
+
+#Clonar el proyecto 
+git clone https://github.com/Marredxxx/prueba-cooperativa-f.git
+
+#Instalar dependencias 
+npm install
+
+#Levantar proyecto
+npm run start:dev
 
 Currently, two official plugins are available:
 
